@@ -40,7 +40,7 @@ order:
 
 `STT` is a free open-source macOS dictation and transcription app (MIT,
 github.com/geragarazagh/stt) running Whisper and Parakeet locally via
-`transcribe.cpp` with Silero VAD and iCloud-synced dictionary.
+`transcribe.cpp` with Silero VAD and an iCloud-synced dictionary.
 
 Find it in this order, using the first that exits 0 (`--help`, not `--version`:
 STT 0.5-0.10 know only `--help`, and before 0.9 an unknown flag opens a second
