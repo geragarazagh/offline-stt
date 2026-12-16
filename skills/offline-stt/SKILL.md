@@ -27,7 +27,8 @@ choice is genuinely missing:
    subtitles. Default: plain text in the reply for short clips (under ~3
    minutes), or `.txt` beside the source file for longer recordings.
 2. Language: automatic detection, or a specific ISO code (`en`, `ru`, `uk`,
-   `de`…). Default: automatic.
+   `de`…). Default: automatic. STT uses the language set in STT; one chosen here
+   is for whisper-cli and faster-whisper.
 
 Never overwrite an existing file: if `Name.txt` exists, write `Name (2).txt`.
 
@@ -63,13 +64,16 @@ with Homebrew), and use what works meanwhile.
   STT --status
   STT --status --json
   ```
-  If `model: none`, tell the person to pick and download a model once in STT's
-  Settings window, and stop.
+  If `downloaded: none`, tell the person to pick and download a model once in
+  STT's Settings window, and stop. If the help lists `model [NAME]`, this is STT's
+  edition with no window: `STT model whisper` downloads one (with the person's
+  yes), `STT start` starts it.
 - **Transcribe files** (uses the model, language, and dictionary set in STT):
   ```sh
   STT "INPUT.m4a"
   STT --srt "INPUT.mp4"
   ```
+  One file per call: with several, each text starts with a line `==> path <==`.
   Capture stdout to a `.txt` or `.srt` file when saving beside the source.
 - **Maintain the dictation dictionary** (updates the running app live and syncs
   to other devices via iCloud; if STT is not running, start it in the
@@ -118,8 +122,8 @@ Check whether `whisper-cli` is installed:
 whisper-cli --help
 ```
 
-Look for an existing GGUF/GGML Whisper model in `~/Library/Application Support/STT/models/`,
-`~/.local/share/whisper/`, or `~/.cache/whisper/`. Never download a large model
+Look for a whisper.cpp model, `ggml-*.bin`, for example in `~/.local/share/whisper/`
+(STT's own `.gguf` files and openai-whisper's `.pt` files do not fit). Never download a large model
 without the person's yes.
 
 - Convert non-WAV inputs (or any format `whisper-cli` cannot decode directly)
