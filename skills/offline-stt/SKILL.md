@@ -55,8 +55,7 @@ stt-cli --help
 Below, `STT` stands for the full path that worked. If its help does not list
 `--status`, this STT is older than 0.11: transcription, `--add-word` and
 `--add-pair` work, the other commands below do not. Tell the person once that
-STT's menu has Check for Updates (or `brew upgrade --cask stt` when installed
-with Homebrew), and use what works meanwhile.
+STT's menu has Check for Updates, and use what works meanwhile.
 
 - **Check status** (active model, downloaded models, language, dictionary and
   history counts, running state):
@@ -66,8 +65,8 @@ with Homebrew), and use what works meanwhile.
   ```
   If `downloaded: none`, tell the person to pick and download a model once in
   STT's Settings window, and stop. If the help lists `model [NAME]`, this is STT's
-  edition with no window: `STT model whisper` downloads one (with the person's
-  yes), `STT start` starts it.
+  edition with no window: the person runs `stt-cli model whisper` once
+  themselves, and `STT start` starts it.
 - **Transcribe files** (uses the model, language, and dictionary set in STT):
   ```sh
   STT "INPUT.m4a"
@@ -123,8 +122,7 @@ whisper-cli --help
 ```
 
 Look for a whisper.cpp model, `ggml-*.bin`, for example in `~/.local/share/whisper/`
-(STT's own `.gguf` files and openai-whisper's `.pt` files do not fit). Never download a large model
-without the person's yes.
+(STT's own `.gguf` files and openai-whisper's `.pt` files do not fit). If there is none, see «No engine installed».
 
 - Convert non-WAV inputs (or any format `whisper-cli` cannot decode directly)
   to 16 kHz mono WAV in a temporary folder first:
@@ -154,17 +152,12 @@ path without leaving temp files behind.
 - Report in one or two lines: output path (if saved), duration or word count,
   and engine/model used.
 
-## Install
+## No engine installed
 
-Name the command for the person's system and wait for a yes before installing
-anything or downloading a model:
-
-- A Mac with Apple Silicon: `brew install geragarazagh/tap/stt` (or
-  download `STT.dmg` from github.com/geragarazagh/stt/releases).
-- macOS (Intel) or without STT: `brew install whisper-cpp ffmpeg`.
-- Linux: install `ffmpeg` and build `whisper.cpp` (or create a venv:
-  `python3 -m venv ~/.local/share/faster-whisper && ~/.local/share/faster-whisper/bin/pip install faster-whisper`).
-- Windows: `winget install Gyan.FFmpeg` and `faster-whisper` in a Python venv.
+Install nothing and download no model yourself. Say in one sentence that this
+computer has no speech engine yet, point to «Set up a speech engine» in the
+README of this skill (github.com/geragarazagh/offline-stt), which the person
+does once, and stop. Go on when they say it is done.
 
 ## Known mistakes
 

@@ -26,3 +26,11 @@ gemini extensions install https://github.com/geragarazagh/offline-stt
 ```
 
 Any other agent: paste the text of [`SKILL.md`](skills/offline-stt/SKILL.md) into its instructions.
+
+## Set up a speech engine
+
+Once, by you: the skill itself installs and downloads nothing. One of these is enough.
+
+- Mac with Apple Silicon: [STT 0.14](https://github.com/geragarazagh/stt/releases/tag/v0.14), a free MIT app by the author of this skill. Download `STT.dmg` from that release (SHA-256 `4f35ef04581ee81acd90059741904d836c7c311d87e741e8d447281a87ea7b04`), open it, and pick a model in its Settings window.
+- Any Mac, Linux: [whisper.cpp](https://github.com/ggml-org/whisper.cpp) from your package manager or its releases, with one of its `ggml-*.bin` models in `~/.local/share/whisper/`, and ffmpeg.
+- Windows, Linux: [faster-whisper 1.2.1](https://pypi.org/project/faster-whisper/1.2.1/) from PyPI in its own Python environment, `~/.local/share/faster-whisper`.
