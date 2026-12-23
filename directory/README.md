@@ -8,7 +8,7 @@ Turns audio or video into text or subtitles offline with a speech engine already
 
 Once, by you: the skill itself installs and downloads nothing. One of these is enough.
 
-- Mac with Apple Silicon: [STT 0.15](https://github.com/geragarazagh/stt/releases/tag/v0.15), a free MIT app by the author of this skill. Download `STT.dmg` from that release (SHA-256 `37e415c58e63cb02477eb186a3560ac382ab4039992824fe232ab81eef97af3e`), open it, and pick a model in its Settings window.
+- Mac with Apple Silicon: [STT 0.16](https://github.com/geragarazagh/stt/releases/tag/v0.16), a free MIT app by the author of this skill. Download `STT.dmg` from that release (SHA-256 `6998f41d0f2ea0e891d624f82dbd83b134c1d36e1faa32b56d3c76c85162ac9b`), open it, and pick a model in its Settings window.
 - Any Mac, Linux: [whisper.cpp](https://github.com/ggml-org/whisper.cpp) from your package manager or its releases, with one of its `ggml-*.bin` models in `~/.local/share/whisper/`, and ffmpeg.
 - Windows, Linux: [faster-whisper 1.2.1](https://pypi.org/project/faster-whisper/1.2.1/) from PyPI in its own Python environment, and a model beside it:
 
