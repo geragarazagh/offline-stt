@@ -29,8 +29,9 @@ choice is genuinely missing:
 2. Language: automatic detection, or a specific ISO code (`en`, `ru`, `uk`,
    `de`…). Default: automatic. One chosen here is
    for whisper-cli and faster-whisper; STT uses the language set in STT
-   (`STT --status` names it). Only when the person named a language and STT is
-   set to another one, say so before the job and ask them to change it in STT.
+   (`STT --status` names it). When the recording is in another one (the
+   person named it, or the talk or the file's name shows it), say so before the
+   job and ask them to change it in STT.
 
 The recording is read on this computer, but text put in the reply goes where
 the conversation goes. When the person calls a recording confidential, write
@@ -43,7 +44,7 @@ tells speakers apart: do not invent who is speaking.
 Never overwrite an existing file: if `Name.txt` exists, write `Name (2).txt`.
 Write into `Name.txt.part` and give it its name only when the command has ended
 without an error: half a transcript must not look like a whole one. Delete the
-`.part` of a failed run.
+`.part` of a failed run (the script below names it `Name.txt.NUMBER.part`).
 
 ## Engines
 
