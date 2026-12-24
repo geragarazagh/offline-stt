@@ -29,8 +29,8 @@ choice is genuinely missing:
 2. Language: automatic detection, or a specific ISO code (`en`, `ru`, `uk`,
    `de`…). Default: automatic. One chosen here is
    for whisper-cli and faster-whisper; STT uses the language set in STT
-   (`STT --status` names it): if it is another one, say so before the job and
-   ask the person to change it in STT.
+   (`STT --status` names it). Only when the person named a language and STT is
+   set to another one, say so before the job and ask them to change it in STT.
 
 The recording is read on this computer, but text put in the reply goes where
 the conversation goes. When the person calls a recording confidential, write
@@ -173,10 +173,11 @@ lang = sys.argv[4] if len(sys.argv) > 4 else None
 if os.path.exists(out): sys.exit("exists already: " + out)
 def t(s): return "%02d:%02d:%02d,%03d" % (s // 3600, s % 3600 // 60, s % 60, s * 1000 % 1000)
 parts, info = WhisperModel(model, compute_type="int8", local_files_only=True).transcribe(media, language=lang, vad_filter=True)
-with open(out + ".part", "w", encoding="utf-8") as f:
+part = "%s.%d.part" % (out, os.getpid())  # its own: two runs must not write into one file
+with open(part, "x", encoding="utf-8") as f:
     for n, p in enumerate(parts, 1):
         f.write("%d\n%s --> %s\n%s\n\n" % (n, t(p.start), t(p.end), p.text.strip()) if out.endswith(".srt") else p.text.strip() + "\n")
-part, (base, ext), n = out + ".part", os.path.splitext(out), 2
+(base, ext), n = os.path.splitext(out), 2
 while os.path.exists(out): out, n = "%s (%d)%s" % (base, n, ext), n + 1
 os.rename(part, out)
 print(out, info.language)
