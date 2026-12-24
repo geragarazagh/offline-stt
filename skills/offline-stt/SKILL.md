@@ -176,8 +176,9 @@ parts, info = WhisperModel(model, compute_type="int8", local_files_only=True).tr
 with open(out + ".part", "w", encoding="utf-8") as f:
     for n, p in enumerate(parts, 1):
         f.write("%d\n%s --> %s\n%s\n\n" % (n, t(p.start), t(p.end), p.text.strip()) if out.endswith(".srt") else p.text.strip() + "\n")
-if os.path.exists(out): sys.exit("exists by now, the text is in " + out + ".part")
-os.rename(out + ".part", out)
+part, (base, ext), n = out + ".part", os.path.splitext(out), 2
+while os.path.exists(out): out, n = "%s (%d)%s" % (base, n, ext), n + 1
+os.rename(part, out)
 print(out, info.language)
 ```
 
