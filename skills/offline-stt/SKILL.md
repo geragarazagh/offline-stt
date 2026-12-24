@@ -27,8 +27,10 @@ choice is genuinely missing:
    subtitles. Default: plain text in the reply for short clips (under ~3
    minutes), or `.txt` beside the source file for longer recordings.
 2. Language: automatic detection, or a specific ISO code (`en`, `ru`, `uk`,
-   `de`…). Default: automatic. STT uses the language set in STT; one chosen here
-   is for whisper-cli and faster-whisper.
+   `de`…). Default: automatic. One chosen here is
+   for whisper-cli and faster-whisper; STT uses the language set in STT
+   (`STT --status` names it): if it is another one, say so before the job and
+   ask the person to change it in STT.
 
 The recording is read on this computer, but text put in the reply goes where
 the conversation goes. When the person calls a recording confidential, write
@@ -39,6 +41,8 @@ allowed to: run it in the background and wait for its end. No engine here
 tells speakers apart: do not invent who is speaking.
 
 Never overwrite an existing file: if `Name.txt` exists, write `Name (2).txt`.
+Write into `Name.txt.part` and give it its name only when the command has ended
+without an error: half a transcript must not look like a whole one.
 
 ## Engines
 
@@ -160,15 +164,17 @@ Write this to `fw.py` in a temporary folder and run
 and video by itself and never writes over a file.
 
 ```python
-import sys
+import os, sys
 from faster_whisper import WhisperModel
 model, media, out = sys.argv[1:4]
 lang = sys.argv[4] if len(sys.argv) > 4 else None
+if os.path.exists(out): sys.exit("exists already: " + out)
 def t(s): return "%02d:%02d:%02d,%03d" % (s // 3600, s % 3600 // 60, s % 60, s * 1000 % 1000)
 parts, info = WhisperModel(model, compute_type="int8", local_files_only=True).transcribe(media, language=lang, vad_filter=True)
-with open(out, "x", encoding="utf-8") as f:
+with open(out + ".part", "w", encoding="utf-8") as f:
     for n, p in enumerate(parts, 1):
         f.write("%d\n%s --> %s\n%s\n\n" % (n, t(p.start), t(p.end), p.text.strip()) if out.endswith(".srt") else p.text.strip() + "\n")
+os.rename(out + ".part", out)
 print(out, info.language)
 ```
 
