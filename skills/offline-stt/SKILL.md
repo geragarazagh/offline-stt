@@ -43,7 +43,9 @@ tells speakers apart: do not invent who is speaking.
 
 Never overwrite an existing file: if `Name.txt` exists, write `Name (2).txt`.
 Write into `Name.txt.part` and give it its name only when the command has ended
-without an error: half a transcript must not look like a whole one. Delete the
+without an error: half a transcript must not look like a whole one. A `.part`
+that is there already may belong to a run still going, such as one your tool
+stopped waiting for: look for it, and never start a second one into the same file. Delete the
 `.part` of a failed run (the script below names it `Name.txt.NUMBER.part`).
 
 ## Engines
