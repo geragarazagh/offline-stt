@@ -42,7 +42,8 @@ tells speakers apart: do not invent who is speaking.
 
 Never overwrite an existing file: if `Name.txt` exists, write `Name (2).txt`.
 Write into `Name.txt.part` and give it its name only when the command has ended
-without an error: half a transcript must not look like a whole one.
+without an error: half a transcript must not look like a whole one. Delete the
+`.part` of a failed run.
 
 ## Engines
 
@@ -146,8 +147,9 @@ Look for a whisper.cpp model, `ggml-*.bin`, for example in `~/.local/share/whisp
 - Transcribe to text or `.srt` (use `-l auto` unless a language was chosen):
   ```sh
   whisper-cli -m "/path/to/ggml-large-v3-turbo.bin" -l auto -nt "TEMP/in.wav"
-  whisper-cli -m "/path/to/ggml-large-v3-turbo.bin" -l auto -osrt -of "OUTPUT_BASE" "TEMP/in.wav"
+  whisper-cli -m "/path/to/ggml-large-v3-turbo.bin" -l auto -osrt -of "TEMP/out" "TEMP/in.wav"
   ```
+  The subtitles are `TEMP/out.srt`: move them to their name when it is done.
 Delete the temporary folder at the end, after a failure too.
 
 ### 3. Python fallback: `faster-whisper`
@@ -174,6 +176,7 @@ parts, info = WhisperModel(model, compute_type="int8", local_files_only=True).tr
 with open(out + ".part", "w", encoding="utf-8") as f:
     for n, p in enumerate(parts, 1):
         f.write("%d\n%s --> %s\n%s\n\n" % (n, t(p.start), t(p.end), p.text.strip()) if out.endswith(".srt") else p.text.strip() + "\n")
+if os.path.exists(out): sys.exit("exists by now, the text is in " + out + ".part")
 os.rename(out + ".part", out)
 print(out, info.language)
 ```
