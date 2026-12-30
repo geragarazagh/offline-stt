@@ -31,7 +31,7 @@ Any other agent: paste the text of [`SKILL.md`](skills/offline-stt/SKILL.md) int
 
 Once, by you: the skill itself installs and downloads nothing. One of these is enough.
 
-- Mac with Apple Silicon: [STT 0.18](https://github.com/geragarazagh/stt/releases/tag/v0.18), a free MIT app by the author of this skill. Download `STT.dmg` from that release (SHA-256 `f3408c2c0e4b9599a0b31ad24de4590da42ff3dfb90f36e1e0b2e425d78d394a`), open it, and pick a model in its Settings window.
+- Mac with Apple Silicon: [STT 0.19](https://github.com/geragarazagh/stt/releases/tag/v0.19), a free MIT app by the author of this skill. Download `STT.dmg` from that release (SHA-256 `e520e0e3768451a1c907da6052424e99b7752d258bf40d53981874144c167cb4`), open it, and pick a model in its Settings window.
 - Any Mac, Linux: [whisper.cpp](https://github.com/ggml-org/whisper.cpp) from your package manager or its releases, with one of its `ggml-*.bin` models in `~/.local/share/whisper/`, and ffmpeg.
 - Windows, Linux: [faster-whisper 1.2.1](https://pypi.org/project/faster-whisper/1.2.1/) from PyPI in its own Python environment, and a model beside it:
 
