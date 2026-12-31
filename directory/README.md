@@ -1,4 +1,4 @@
-![offline-stt icon: the microphone of the dictation key](assets/icon-github.png)
+![offline-stt icon: a tin-can telephone whose string lies as the written word hi](assets/icon-github.png)
 
 # Offline STT
 
