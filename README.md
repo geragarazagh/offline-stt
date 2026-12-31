@@ -2,7 +2,7 @@
 
 # Offline STT
 
-Turns audio or video into text or subtitles offline with local speech models, and keeps a dictation dictionary accurate.
+Audio or video becomes text or subtitles; the dictation dictionary is kept accurate.
 
 ## Install
 
